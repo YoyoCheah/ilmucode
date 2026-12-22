@@ -1,5 +1,6 @@
 "use client";
 
+import CampaignSchedule from "../../components/CampaignSchedule";
 import CampaignStudio from "../../components/CampaignStudio";
 import SummaryBox, { type SummaryMentions } from "../../components/SummaryBox";
 import TermHint, { TERM_MEANING } from "../../components/TermHint";
@@ -96,6 +97,7 @@ const STATUS_STYLE: Record<string, string> = {
 
 export default function DealPage() {
   const { t, date } = useLang();
+  const [campaignTab, setCampaignTab] = useState<"details" | "ai">("details");
   /** "Instagram chat with Glow" from the API, in the chosen language */
   const srcLabel = (label: string) => {
     const m = label.match(/^(\w+) chat with (.+)$/);
@@ -450,6 +452,19 @@ export default function DealPage() {
         )}
         <LangToggle />
       </header>
+      {!data.deal.is_demo && (
+        <nav aria-label={t("Campaign pages")} className="mt-3 flex rounded-lg border border-neutral-200 bg-white p-1">
+          {(["details", "ai"] as const).map((tab) => (
+            <button key={tab} type="button" aria-current={campaignTab === tab ? "page" : undefined}
+              onClick={() => setCampaignTab(tab)}
+              className={`flex-1 rounded-md py-2 text-sm font-semibold ${campaignTab === tab ? "bg-neutral-900 text-white" : "text-neutral-600"}`}>
+              {t(tab === "details" ? "Campaign details" : "AI content assistant")}
+            </button>
+          ))}
+        </nav>
+      )}
+      <div hidden={campaignTab !== "details"}>
+
 
       {askDeal && (
         <div role="group" aria-label={t("Delete")} className="mt-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2.5">
@@ -966,9 +981,15 @@ export default function DealPage() {
           })()}
       </section>
       {!data.deal.is_demo && (
-        <CampaignStudio key={id} id={id} shootDate={data.deal.shoot_date}
+        <CampaignSchedule key={id} id={id} shootDate={data.deal.shoot_date}
           deadline={data.deal.submission_deadline}
           terms={data.terms.filter((term) => term.kind === "deadline" && term.status !== "rejected")} />
+      )}
+      </div>
+      {!data.deal.is_demo && (
+        <div hidden={campaignTab !== "ai"}>
+          <CampaignStudio key={id} id={id} />
+        </div>
       )}
     </main>
   );

@@ -4,6 +4,16 @@
  */
 
 export const ZH: Record<string, string> = {
+  "Campaign pages": "合作页面",
+  "Campaign details": "合作详情",
+  "Calendar": "日历",
+  "Expected filming date": "预计拍摄日期",
+  "Previous month": "上个月",
+  "Next month": "下个月",
+  "This month's schedule": "本月安排",
+  "No dates scheduled.": "还没有安排日期。",
+  "Campaigns needing dates": "待安排日期的合作",
+  "Set dates": "设置日期",
   "AI content assistant": "AI 内容助手",
   "Format": "内容形式",
   "Post ideas": "发帖选题",

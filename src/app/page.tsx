@@ -5,6 +5,7 @@ import Link from "next/link";
 import { supabaseBrowser } from "@/lib/supabaseBrowser";
 import Inbox from "./components/Inbox";
 import Tutorial, { markTourSeen, shouldAutoOpenTour } from "./components/Tutorial";
+import CampaignCalendar from "./components/CampaignCalendar";
 import MoneyDonut, { type DonutSlice } from "./components/MoneyDonut";
 import {
   moneyTotals,
@@ -38,6 +39,8 @@ type Deal = {
   app_source: string;
   created_at: string;
   is_demo: boolean;
+  shoot_date?: string | null;
+  submission_deadline?: string | null;
   paid_at?: string | null;
   /** how much was actually paid (migration 0011); null = none recorded */
   paid_amount?: number | string | null;
@@ -81,7 +84,7 @@ export default function Home() {
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const [loadingCards, setLoadingCards] = useState(false);
   // three pages behind the bottom bar; the hash keeps the page on reload/back
-  const [view, setView] = useState<"campaigns" | "apps" | "money">("campaigns");
+  const [view, setView] = useState<"campaigns" | "apps" | "money" | "calendar">("campaigns");
   const [metric, setMetric] = useState<"received" | "agreed" | "expected">("agreed");
   const [creating, setCreating] = useState(false);
   const [newName, setNewName] = useState("");
@@ -146,7 +149,8 @@ export default function Home() {
     const params = new URLSearchParams(window.location.search);
     const connectReturn =
       params.get("connected") != null || params.get("connect_error") != null || params.get("connect_failed") != null;
-    if (hash === "#apps" || connectReturn) setView("apps");
+    if (hash === "#calendar") setView("calendar");
+    else if (hash === "#apps" || connectReturn) setView("apps");
   }, []);
 
   // the tab also follows a hash change on an open page (a link to /#apps, the
@@ -159,7 +163,7 @@ export default function Home() {
         setView("money");
         setMoneyQuery({ ...parseMoneyHash(hash), q: "" });
       } else {
-        setView(hash === "#apps" ? "apps" : "campaigns");
+        setView(hash === "#calendar" ? "calendar" : hash === "#apps" ? "apps" : "campaigns");
       }
     }
     window.addEventListener("hashchange", onHashChange);
@@ -199,13 +203,13 @@ export default function Home() {
     }
   }
 
-  function go(next: "campaigns" | "apps" | "money") {
+  function go(next: "campaigns" | "apps" | "money" | "calendar") {
     setView(next);
     if (next === "money") {
       setMoneyQueryAndHash(moneyQuery);
     } else {
       // the Apps and Campaigns tabs are addressable in the URL too
-      window.history.replaceState(null, "", next === "apps" ? "#apps" : window.location.pathname);
+      window.history.replaceState(null, "", next === "calendar" ? "#calendar" : next === "apps" ? "#apps" : window.location.pathname);
     }
     window.scrollTo({ top: 0 });
   }
@@ -559,6 +563,8 @@ export default function Home() {
           )}
         </>
       )}
+
+      {view === "calendar" && <CampaignCalendar cards={cards} />}
 
       {view === "money" && (
         <>
@@ -967,6 +973,7 @@ export default function Home() {
             { key: "campaigns", label: "Campaigns", icon: "M4 6h16M4 12h16M4 18h10" },
             { key: "apps", label: "Get started", icon: "M5 21V4h10l1 2h4v9h-7l-1-2H5" },
             { key: "money", label: "Money", icon: "M12 3a9 9 0 1 0 9 9h-9z M14 3.2A9 9 0 0 1 20.8 10H14z" },
+            { key: "calendar", label: "Calendar", icon: "M4 6h16v15H4z M4 10h16 M8 3v6 M16 3v6" },
           ] as const
         ).map((tab) => (
           <button

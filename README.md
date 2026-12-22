@@ -22,7 +22,7 @@ A brand offers RM300 for a reel. The creator asks for RM500. They settle on RM45
 | 4 | Campaign | Add up to eight screenshots at a time. Check the summary, follow a term back to its message and compare earlier fees or dates. | `src/app/deal/[id]/page.tsx`, `src/lib/currentTerms.ts` |
 | 5 | Open asks | Record whether you pushed back, re-priced or accepted a new request. Enter the extra fee if you re-priced it. | `src/lib/alerts.ts`, `src/lib/latestPrice.ts` |
 | 6 | AI content assistant | Generate three post ideas, a video script or a caption from the campaign terms. Add brand notes or paste a chosen idea for the next draft. | `src/app/components/CampaignStudio.tsx`, `src/app/api/deals/[id]/studio/route.ts` |
-| 7 | Campaign calendar | Pick a filming date and a submission deadline. Review deadlines found in the brand chat below the date fields. | `src/app/components/CampaignStudio.tsx` |
+| 7 | Campaign calendar | Set an expected filming date and one submission deadline in the campaign details. Review all dates on the Calendar tab beside Money. | `src/app/components/CampaignSchedule.tsx`, `src/app/components/CampaignCalendar.tsx` |
 | 8 | Money | Mark a campaign as paid, choose a date range and open a total to see the breakdown by campaign. | `src/app/page.tsx`, `src/lib/money.ts` |
 
 Import and Inbox are alternative ways to start. A campaign can hold several chats, screenshot uploads and notes. Removing a message also removes the terms taken from it.
@@ -110,9 +110,9 @@ See [channel setup and routes](docs/integrations.md) for provider settings. To r
 
 ## Content and scheduling
 
-Open one of your campaigns and scroll below the ledger. Choose post ideas, video script or caption, then pick a natural, Malaysian, playful or professional tone and a draft language (English, Chinese or Bahasa Melayu). The assistant reads relevant ledger terms and any brief you add. Its output is editable in the page. Copy a draft you want to keep before leaving.
+Open one of your campaigns and select its second tab, AI content assistant. Choose post ideas, video script or caption, then pick a natural, Malaysian, playful or professional tone and a draft language (English, Chinese or Bahasa Melayu). The assistant reads relevant ledger terms and any brief you add. Its output is editable in the page. Copy a draft you want to keep before leaving.
 
-The campaign calendar saves your filming date and submission deadline to the campaign. It lists deadlines extracted from the brand chat separately so you can check the wording before choosing a date. It warns if filming is scheduled after submission. The AI assistant and date editor are available to campaign owners.
+The first campaign tab keeps the ledger and its date fields. The bottom navigation has a Calendar tab beside Money, with a monthly view of your campaigns and an unscheduled list. The campaign calendar saves your expected filming date and submission deadline to the campaign. It lists deadlines extracted from the brand chat separately so you can check the wording before choosing a date. It warns if filming is scheduled after submission. The AI assistant and date editor are available to campaign owners.
 
 ## What ILMU sees
 

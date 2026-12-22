@@ -1,7 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
-import { PDFParse } from "pdf-parse";
-import mammoth from "mammoth";
 import { loadDeal } from "@/lib/dealAccess";
 import { appendToDeal } from "@/lib/ingest/appendToDeal";
 
@@ -27,6 +25,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   try {
     let text: string;
     if (extension === "pdf") {
+      await import("pdf-parse/worker");
+      const { PDFParse } = await import("pdf-parse");
       const parser = new PDFParse({ data: new Uint8Array(await file.arrayBuffer()) });
       try {
         const result = await parser.getText();
@@ -35,6 +35,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
         await parser.destroy();
       }
     } else if (extension === "docx") {
+      const mammoth = await import("mammoth");
       text = (await mammoth.extractRawText({ buffer: Buffer.from(await file.arrayBuffer()) })).value;
     } else {
       text = await file.text();

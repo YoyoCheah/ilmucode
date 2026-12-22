@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import Pwa from "./components/Pwa";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { LangProvider } from "@/lib/i18n";
@@ -13,7 +14,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const viewport: Viewport = { themeColor: "#ffffff" };
+
 export const metadata: Metadata = {
+  manifest: "/manifest.webmanifest",
+  appleWebApp: { capable: true, title: "BriefCheck", statusBarStyle: "default" },
+  icons: { apple: "/briefcheck-apple.png", icon: "/briefcheck-192.png" },
   title: "BriefCheck",
   description: "Your brand chats, turned into a deal ledger.",
 };
@@ -28,6 +34,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <Pwa />
         <LangProvider>{children}</LangProvider>
       </body>
     </html>

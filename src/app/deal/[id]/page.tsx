@@ -289,6 +289,46 @@ export default function DealPage() {
     }
   }
 
+  async function addUploads(files: FileList | null) {
+    if (!files?.length) return;
+    const selected = Array.from(files);
+    const images = selected.filter((file) => file.type.startsWith("image/"));
+    const documents = selected.filter((file) => !file.type.startsWith("image/"));
+    if (images.length) {
+      const transfer = new DataTransfer();
+      images.forEach((file) => transfer.items.add(file));
+      await addScreenshots(transfer.files);
+    }
+    if (!documents.length) return;
+    setScanning(true);
+    setScanNote(null);
+    let added = 0;
+    const failures: string[] = [];
+    try {
+      for (const file of documents) {
+        if (file.size > 4_000_000) {
+          failures.push(file.name + ": " + t("Choose a document up to 4 MB."));
+          continue;
+        }
+        const form = new FormData();
+        form.append("file", file);
+        try {
+          const response = await fetch(`/api/deals/${id}/files`, { method: "POST", body: form });
+          const result = await response.json();
+          if (!response.ok) failures.push(file.name + ": " + t(result.error ?? "Could not read or import the document. Try again."));
+          else added++;
+        } catch {
+          failures.push(file.name + ": " + t("Could not read or import the document. Try again."));
+        }
+      }
+      const message = added ? t("Imported {n} documents", { n: added }) + ". " : "";
+      setScanNote({ ok: failures.length === 0, text: message + failures.join(" · ") });
+      if (added) load();
+    } finally {
+      setScanning(false);
+    }
+  }
+
   // the three deletes ask on the page (Confirm / Cancel), like Mark as paid:
   // in-app browsers can suppress confirm(), and then Delete did nothing
   /** the item whose "Delete all" question is open */
@@ -730,9 +770,9 @@ export default function DealPage() {
         <div className="mt-2.5 rounded-xl border border-neutral-200 bg-white px-3 py-2.5">
           <div className="flex items-center gap-2">
             <span className="min-w-0 flex-grow">
-              <span className="block text-[13px] font-semibold text-neutral-900">{t("Add chat screenshots")}</span>
+              <span className="block text-[13px] font-semibold text-neutral-900">{t("Add screenshots or files")}</span>
               <span className="block text-[11px] leading-snug text-neutral-700">
-                {t("Xiaohongshu or any app. We read them and add only the new messages.")}
+                {t("Photos, PDF, Word or text briefs. Documents are read as text and added to the campaign.")}
               </span>
             </span>
             <label
@@ -743,12 +783,12 @@ export default function DealPage() {
               {scanning ? t("Reading…") : t("Upload")}
               <input
                 type="file"
-                accept="image/*"
+                accept="image/*,.pdf,.docx,.txt,.md,.csv"
                 multiple
                 disabled={scanning}
                 className="sr-only"
                 onChange={(e) => {
-                  addScreenshots(e.target.files);
+                  addUploads(e.target.files);
                   e.target.value = "";
                 }}
               />

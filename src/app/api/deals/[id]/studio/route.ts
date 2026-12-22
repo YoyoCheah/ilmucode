@@ -50,7 +50,12 @@ export async function POST(req: NextRequest, { params }: Context) {
       description: redact(description.slice(0, 600)).text,
       quote: redact(String(quote ?? "").slice(0, 600)).text,
     }));
-  if (!requirements.length && !input.data.notes) {
+  const { data: files, error: fileError } = await access.db.from("messages")
+    .select("body").eq("deal_id", id).eq("source", "file")
+    .order("sent_at", { ascending: false }).limit(12);
+  if (fileError) return NextResponse.json({ error: "Could not load uploaded brief" }, { status: 503 });
+  const documents = (files ?? []).map((file) => redact(file.body).text).join("\n").slice(0, 12000);
+  if (!requirements.length && !input.data.notes && !documents) {
     return NextResponse.json({ error: "missingBrief" }, { status: 422 });
   }
   try {
@@ -58,6 +63,7 @@ export async function POST(req: NextRequest, { params }: Context) {
       ...input.data,
       notes: redact(input.data.notes).text,
       requirements,
+      documents,
     });
     return NextResponse.json({ content });
   } catch (error) {

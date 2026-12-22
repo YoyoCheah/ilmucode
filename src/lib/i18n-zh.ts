@@ -4,6 +4,15 @@
  */
 
 export const ZH: Record<string, string> = {
+  "Uploaded document": "上传的文件",
+  "Add screenshots or files": "上传截图或文件",
+  "Photos, PDF, Word or text briefs. Documents are read as text and added to the campaign.": "支持照片、PDF、Word 和文本。文件内容将以文字形式加入合作。",
+  "Choose a document up to 4 MB.": "请选择不超过 4 MB 的文件。",
+  "Choose a PDF, DOCX, TXT, MD or CSV file.": "请选择 PDF、DOCX、TXT、MD 或 CSV 文件。",
+  "No readable text in this document. Upload screenshots for scanned pages.": "文件没有可读取的文字。扫描件请上传截图。",
+  "This document is too long. Split it into smaller files.": "文件文字过长，请分成较小的文件。",
+  "Could not read or import the document. Try again.": "文件读取或导入失败，请重试。",
+  "Imported {n} documents": "已导入 {n} 个文件",
   "Campaign pages": "合作页面",
   "Campaign details": "合作详情",
   "Calendar": "日历",

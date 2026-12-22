@@ -13,7 +13,7 @@ import { redactMessages, redactNames } from "../redact";
 import { settleWithDictionary } from "../termStatus";
 import { sameThing } from "../termDedupe";
 
-export type MessageSource = { kind: "chat" | "screenshots" | "note" | "import"; ref: string };
+export type MessageSource = { kind: "chat" | "screenshots" | "file" | "note" | "import"; ref: string };
 
 export type InsertTermRow = {
   deal_id: string;

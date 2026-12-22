@@ -4,7 +4,7 @@
  * before sources were recorded form one "Earlier messages" item.
  */
 
-export type SourceKind = "chat" | "screenshots" | "note" | "import" | "earlier";
+export type SourceKind = "chat" | "screenshots" | "file" | "note" | "import" | "earlier";
 
 export type SourceItem = {
   kind: SourceKind;

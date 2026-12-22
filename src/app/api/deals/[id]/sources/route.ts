@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { loadDeal } from "@/lib/dealAccess";
 
-const KINDS = ["chat", "screenshots", "note", "import", "earlier"] as const;
+const KINDS = ["chat", "screenshots", "file", "note", "import", "earlier"] as const;
 
 /**
  * DELETE /api/deals/:id/sources — the owner removes one item she added to the

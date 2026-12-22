@@ -6,6 +6,15 @@ ILMUcode: Jom Bina hackathon · December 2026
 
 A brand offers RM300 for a reel. The creator asks for RM500. They settle on RM450, then discuss revisions in Chinese and payment in Malay. BriefCheck keeps the latest fee beside the message that supports it, so the creator can check what changed and what still needs an answer before replying.
 
+## Install BriefCheck on your phone
+
+[Open BriefCheck](https://briefcheckapp.vercel.app/) in your phone’s browser. You can use it there or add it to your home screen as a progressive web app (PWA).
+
+- **iPhone or iPad (Safari)** — Tap **Share → Add to Home Screen**. Turn on **Open as Web App** if shown, then tap **Add**.
+- **Android (Chrome)** — Open the **⋮** menu, choose **Add to Home screen → Install** or **Install app**, then confirm.
+
+Tap the BriefCheck icon to open the app. Sign in with your existing account if prompted. You need an internet connection to view or edit campaigns. If you see the offline page, reconnect and tap **Try again**.
+
 ## Who does what
 
 - The creator chooses which chats belong to a campaign, checks the terms, edits mistakes and records payments. BriefCheck never sends a reply.
@@ -125,6 +134,12 @@ The app masks names, contact details, identity and bank account numbers and What
 Import the repository, set the variables listed in [.env.local.example](.env.local.example) and configure the production auth callback. [vercel.json](vercel.json) selects Singapore and schedules `/api/cron/sync` daily at 03:00 UTC (11:00 MYT). Set `CRON_SECRET` for that route. Opening the Inbox also triggers a sync.
 
 For an existing deployment, run [`0013_campaign_schedule.sql`](supabase/migrations/0013_campaign_schedule.sql) in the Supabase project's SQL Editor to enable date saving. Check the production project's Git repository and branch in Vercel before deploying. Pushing to a fork only triggers deployments for projects connected to that fork.
+
+### Check the mobile installation after deployment
+
+Open the [manifest](https://briefcheckapp.vercel.app/manifest.webmanifest), [service worker](https://briefcheckapp.vercel.app/sw.js) and icons on the deployed site while signed out. Each should return its own file with HTTP 200. The home page and Inbox should still redirect signed-out visitors to sign in.
+
+The [registration component](src/app/components/Pwa.tsx) runs only in production builds. The service worker shows an offline page when a navigation fails. It skips API and authentication routes and does not cache campaign data.
 
 ## Known limits
 
